@@ -1,0 +1,20 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Vista previa en el navegador (Python)",
+            "type": "shell",
+            "command": "python servidor.py",
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Compilar APK (Python)",
+            "type": "shell",
+            "command": "python compilar_apk.py",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        }
+    ]
+}

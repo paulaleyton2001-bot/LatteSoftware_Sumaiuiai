@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LatteSoftware — Suma iuiai café</title>
+<link rel="icon" href="logo-suma-iuiai.jpg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="printArea"></div>
+
+<!-- ============ LOGIN ============ -->
+<section id="loginView">
+  <div class="login-card">
+    <div class="brand-logo" role="img" aria-label="Suma iuiai café"></div>
+    <p class="sub">Punto de venta · Caja</p>
+    <p class="appname">LatteSoftware</p>
+    <div id="loginError" class="login-error hidden"></div>
+    <form id="loginForm" autocomplete="off">
+      <div class="field"><label for="loginUser">Usuario</label><input id="loginUser" type="text" placeholder="admin o cajero" autocapitalize="none"></div>
+      <div class="field"><label for="loginPass">Contraseña</label><input id="loginPass" type="password" placeholder="••••" inputmode="numeric"></div>
+      <button type="submit" class="btn btn-primary">Ingresar a caja</button>
+    </form>
+    <div class="demo-users">
+      <button type="button" data-fill="admin|1234"><b>Alejandra Leyton</b>admin · 1234 (Administradora)</button>
+      <button type="button" data-fill="cajero|1234"><b>Cajero</b>cajero · 1234</button>
+    </div>
+    <p class="login-note">Toca un usuario de prueba para autocompletar.<br>Funciona 100% sin conexión, en este dispositivo.</p>
+  </div>
+</section>
+<!-- ============ APP ============ -->
+<section id="appView" class="hidden">
+  <header class="topbar">
+    <button class="icon-btn" id="btnMenu" aria-label="Abrir menú">☰</button>
+    <div class="logo-badge top" role="img" aria-label="Suma iuiai café"></div><div class="brand"><h1>Suma iuiai café</h1><p>LatteSoftware · Caja</p></div>
+    <div class="user-badge"><span class="uname" id="topUser">—</span><span class="role" id="topRole">—</span></div>
+    <button class="logout-top" id="btnLogoutTop">Salir</button>
+  </header>
+
+  <!-- Menú lateral -->
+  <div id="overlay"></div>
+  <aside id="sidebar">
+    <div class="sidebar-head">
+      <div class="sb-logo">
+        <div class="logo-badge side" role="img" aria-label="Suma iuiai café"></div>
+        <div><div class="sb-app">LatteSoftware</div><h2>Suma iuiai café</h2></div>
+      </div>
+      <div class="sb-meta"><span id="sbClock">—</span><br><span id="sbUser">—</span> · <span class="pill" id="sbRole">—</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item" data-nav="pos"><span class="ico">🛒</span> Vender</button>
+      <button class="nav-item" data-nav="history" data-admin="1"><span class="ico">🧾</span> Historial de ventas</button>
+      <button class="nav-item" data-nav="products" data-admin="1"><span class="ico">🏷️</span> Productos y precios</button>
+      <button class="nav-item" data-nav="close" data-admin="1"><span class="ico">💰</span> Cerrar caja</button>
+      <hr class="nav-sep">
+      <div class="nav-label">Sesión</div>
+      <button class="nav-item" id="btnLogoutSide"><span class="ico">🚪</span> Salir</button>
+    </nav>
+    <div class="sidebar-foot">LatteSoftware · Modo sin conexión<br>Los datos se guardan en este equipo</div>
+  </aside>
+
+  <main>
+    <!-- ===== VENDER ===== -->
+    <div class="catbar" id="catBar"></div>
+    <section class="view active" id="view-pos">
+      <div class="pos-grid">
+        <div class="pos-left">
+          <div class="search-row"><input id="searchInput" type="search" placeholder="🔎 Buscar producto… (ej. latte, torta, té)"></div>
+          <div class="products"><div class="products-grid" id="productsGrid"></div><p class="empty-msg hidden" id="noProducts">Sin productos en esta categoría.</p></div>
+        </div>
+        <aside class="cart-panel">
+          <div class="cart-head"><h3>🛒 Venta actual</h3><button class="clear-btn" id="btnClearCart">Limpiar</button></div>
+          <div class="cart-items" id="cartItems"><p class="cart-empty">Toca <b>Agregar</b> en un producto<br>para armar la venta.</p></div>
+          <div class="cart-foot">
+            <div class="total-row"><span>Subtotal</span><span id="cartSubtotal">$ 0</span></div>
+            <div class="grand-total"><span>Total a pagar</span><b id="cartTotal">$ 0</b></div>
+            <button class="btn charge-btn" id="btnCharge" disabled>💵 Cobrar</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== HISTORIAL ===== -->
+    <section class="view" id="view-history">
+      <div class="scroll-view"><div class="wrap">
+        <h2 class="view-title">Historial de ventas</h2>
+        <p class="view-sub">Todas las ventas guardadas en este equipo.</p>
+        <div class="stats">
+          <div class="stat"><div class="s-label">Ventas hoy</div><div class="s-value" id="stTodayCount">0</div></div>
+          <div class="stat"><div class="s-label">Total hoy</div><div class="s-value green" id="stTodayTotal">$ 0</div></div>
+          <div class="stat"><div class="s-label">Efectivo</div><div class="s-value" id="stCash">$ 0</div></div>
+          <div class="stat"><div class="s-label">Datáfono Bold</div><div class="s-value orange" id="stBold">$ 0</div></div>
+          <div class="stat"><div class="s-label">Total general</div><div class="s-value" id="stAll">$ 0</div></div>
+        </div>
+        <div class="toolbar">
+          <input id="historySearch" type="search" placeholder="Buscar por recibo, producto, cajero o método…">
+          <button class="btn btn-blue btn-sm" id="btnExportCsv">⬇ Exportar CSV</button>
+        </div>
+        <div class="card" style="padding:6px 14px;overflow-x:auto">
+          <table><thead><tr><th>Recibo</th><th>Fecha / hora</th><th>Detalle</th><th>Cajero</th><th>Método</th><th style="text-align:right">Total</th><th></th></tr></thead>
+          <tbody id="historyBody"></tbody></table>
+          <p class="empty-msg" id="historyEmpty">Aún no hay ventas registradas.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ===== PRODUCTOS Y PRECIOS (ADMIN) ===== -->
+    <section class="view" id="view-products">
+      <div class="scroll-view"><div class="wrap">
+        <h2 class="view-title">Productos y precios</h2>
+        <p class="view-sub">Solo el Administrador puede editar precios y agregar productos. Los cambios se guardan en este equipo.</p>
+        <div class="card">
+          <h3>➕ Agregar producto nuevo</h3>
+          <form class="form-grid" id="addProductForm">
+            <div class="field"><label>Nombre</label><input id="newName" required placeholder="Ej. Jugo natural" maxlength="60"></div>
+            <div class="field"><label>Categoría</label><select id="newCategory"></select></div>
+            <div class="field"><label>Precio (COP)</label><input id="newPrice" required inputmode="numeric" placeholder="9500"></div>
+            <button class="btn btn-green btn-sm" type="submit">Agregar</button>
+          </form>
+          <div class="field" id="newCatWrap" style="margin-top:12px"><label>Nueva categoría (opcional)</label><input id="newCategoryCustom" placeholder="Escribe el nombre y se usará esta categoría" maxlength="40"></div>
+        </div>
+        <div class="toolbar">
+          <input id="adminSearch" type="search" placeholder="Buscar producto…">
+          <select id="adminCatFilter"></select>
+          <button class="btn btn-ghost btn-sm" id="btnExportCsv2">⬇ Exportar CSV</button>
+          <button class="btn btn-ghost btn-sm" id="btnResetMenu" style="color:var(--red)">↺ Restaurar menú original</button>
+        </div>
+        <div class="card" style="padding:6px 14px;overflow-x:auto">
+          <table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio (COP)</th><th></th></tr></thead>
+          <tbody id="adminBody"></tbody></table>
+          <p class="empty-msg" id="adminEmpty">Sin productos para mostrar.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ===== CERRAR CAJA (ADMIN) ===== -->
+    <section class="view" id="view-close">
+      <div class="scroll-view"><div class="wrap">
+        <h2 class="view-title">Cierre de caja</h2>
+        <p class="view-sub">Resumen desde el último cierre realizado en este equipo.</p>
+        <div class="stats">
+          <div class="stat"><div class="s-label">Ventas del turno</div><div class="s-value" id="clCount">0</div></div>
+          <div class="stat"><div class="s-label">Total turno</div><div class="s-value green" id="clTotal">$ 0</div></div>
+          <div class="stat"><div class="s-label">Efectivo</div><div class="s-value" id="clCash">$ 0</div></div>
+          <div class="stat"><div class="s-label">Datáfono Bold</div><div class="s-value orange" id="clBold">$ 0</div></div>
+          <div class="stat"><div class="s-label">Ítems vendidos</div><div class="s-value" id="clItems">0</div></div>
+          <div class="stat"><div class="s-label">Último cierre</div><div class="s-value" id="clLast" style="font-size:16px;padding-top:6px">—</div></div>
+        </div>
+        <div class="card">
+          <h3>Realizar cierre</h3>
+          <p style="color:#4a5568;line-height:1.6;font-size:15px">Al cerrar la caja se genera el arqueo del turno (ventas, efectivo y datáfono), queda registrado con fecha y hora, y esas ventas dejan de contar para el siguiente turno. El historial completo se conserva.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn btn-green btn-sm" id="btnDoClose" style="padding:13px 22px">💰 Realizar cierre de caja</button>
+            <button class="btn btn-blue btn-sm" id="btnPrintClose" style="padding:13px 22px">🖨 Imprimir último cierre</button>
+          </div>
+          <div id="closeResult" style="margin-top:16px"></div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ===== RECIBO ===== -->
+    <section class="view" id="view-receipt">
+      <div class="scroll-view"><div class="receipt-wrap">
+        <div class="receipt-head">
+          <div class="r-num" id="rNumber">Recibo # —</div>
+          <div class="r-total" id="rTotalBig">$ 0</div>
+          <div class="r-total-label">Total Venta</div>
+        </div>
+        <div class="ticket" id="ticketBox"></div>
+        <div class="receipt-fields">
+          <input id="rEmail" type="email" placeholder="✉  Email a enviar recibo (opcional)">
+          <input id="rPhone" type="tel" placeholder="📞  Celular para enviar SMS (opcional)">
+        </div>
+        <div class="receipt-actions">
+          <button class="pill-btn pill-orange" id="btnSendReceipt">✉ Enviar recibo</button>
+          <button class="pill-btn pill-amber" id="btnOpenDrawer">💲 Abrir cajón</button>
+          <button class="pill-btn pill-blue" id="btnPrintReceipt">🖨 Imprimir</button>
+          <button class="pill-btn pill-green" id="btnNewSale">🛒 Nueva venta</button>
+        </div>
+        <p style="text-align:center;margin-top:14px"><button class="mini-btn" id="btnReceiptBack">← Volver</button></p>
+      </div></div>
+    </section>
+  </main>
+</section>
+<!-- ============ MODAL COBRO ============ -->
+<div class="modal-overlay hidden" id="payModal">
+  <div class="modal">
+    <h2>Cobrar venta</h2>
+    <p class="m-sub">Suma iuiai café · Elige el método de pago para completar la venta.</p>
+    <div class="pay-grid">
+      <div>
+        <div class="method-tabs">
+          <button class="method-tab active" id="tabCash" type="button">💵 Efectivo</button>
+          <button class="method-tab" id="tabBold" type="button">💳 Datáfono Bold</button>
+        </div>
+        <div id="cashPanel">
+          <div class="field" style="margin-bottom:4px"><label>Monto recibido</label>
+            <input class="amount-input" id="cashReceived" inputmode="numeric" placeholder="$ 0" autocomplete="off">
+          </div>
+          <div class="quick-amounts" id="quickAmounts">
+            <button type="button" data-q="exact">Exacto</button>
+            <button type="button" data-q="10000">$10.000</button>
+            <button type="button" data-q="20000">$20.000</button>
+            <button type="button" data-q="50000">$50.000</button>
+            <button type="button" data-q="100000">$100.000</button>
+          </div>
+          <div class="keypad" id="keypad">
+            <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+            <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+            <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+            <button type="button" class="key-clear" data-k="C">C</button><button type="button" data-k="0">0</button><button type="button" class="key-ok" data-k="OK">✓</button>
+          </div>
+          <div style="display:flex;gap:9px;margin-top:9px">
+            <button type="button" class="mini-btn" data-k="00" style="flex:1;padding:12px">00</button>
+            <button type="button" class="mini-btn" data-k="000" style="flex:1;padding:12px">000</button>
+            <button type="button" class="mini-btn" data-k="BACK" style="flex:1;padding:12px">⌫ Borrar</button>
+          </div>
+        </div>
+        <div id="boldPanel" class="hidden">
+          <p style="font-size:14px;color:#4a5568;line-height:1.55">Pasa la tarjeta por el <b>datáfono Bold</b> y selecciona el estado de la transacción que muestra el equipo:</p>
+          <div class="bold-state" id="boldState">
+            <button type="button" data-s="Aprobada">✅ Aprobada</button>
+            <button type="button" data-s="Pendiente">⏳ Pendiente</button>
+            <button type="button" data-s="Rechazada">❌ Rechazada</button>
+          </div>
+          <div id="boldMsg"></div>
+        </div>
+      </div>
+      <div>
+        <div class="pay-summary">
+          <div class="pay-items" id="payItems"></div>
+          <div class="row"><span>Subtotal</span><span id="paySubtotal">$ 0</span></div>
+          <div class="row big"><span>TOTAL A PAGAR</span><span id="payTotal">$ 0</span></div>
+          <div class="row" id="payReceivedRow"><span>Recibido</span><span id="payReceived">$ 0</span></div>
+          <div class="row change" id="payChangeRow"><span>Cambio / Vueltas</span><span id="payChange">$ 0</span></div>
+          <div class="row missing hidden" id="payMissingRow"><span>Falta</span><span id="payMissing">$ 0</span></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="btnCancelPay" type="button">Cancelar</button>
+          <button class="btn btn-green" id="btnConfirmPay" type="button">✓ Cobrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONFIRMAR ============ -->
+<div class="modal-overlay hidden" id="confirmModal">
+  <div class="modal confirm-box" style="width:min(420px,100%)">
+    <h2 id="confirmTitle">Confirmar</h2>
+    <p id="confirmText"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirmCancel">Cancelar</button>
+      <button class="btn btn-green" id="confirmOk">Confirmar</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<!-- Primero los datos (menu y usuarios), luego la logica -->
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

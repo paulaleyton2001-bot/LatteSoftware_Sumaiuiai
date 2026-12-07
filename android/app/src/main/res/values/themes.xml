@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LatteSoftware" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:statusBarColor">#5F8F6E</item>
+        <item name="android:navigationBarColor">#5F8F6E</item>
+        <item name="android:colorAccent">#4E7A5A</item>
+    </style>
+</resources>

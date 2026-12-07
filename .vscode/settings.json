@@ -1,0 +1,12 @@
+{
+    // Configuracion suave para trabajar LatteSoftware en VS Code
+    "files.encoding": "utf8",
+    "editor.tabSize": 4,
+    "editor.formatOnSave": false,
+    "html.autoClosingTags": true,
+    "css.validate": true,
+    "javascript.validate.enable": true,
+    "[python]": {
+        "editor.tabSize": 4
+    }
+}

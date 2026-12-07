@@ -1,0 +1,20 @@
+LatteSoftware - Resultados de pruebas funcionales (Playwright + Edge)
+======================================================================
+CP-01 | PASS | Login muestra el logo de Suma iuiai | Esperado: logo cargado | Obtenido: fondo logo: True
+CP-02 | PASS | Clave incorrecta es rechazada | Esperado: mensaje de error visible | Obtenido: Usuario o contraseña incorrectos. Verifica los dat
+CP-03 | PASS | Ingreso Administradora Alejandra Leyton | Esperado: Alejandra Leyton / Administrador | Obtenido: Alejandra Leyton / Administrador
+CP-04 | PASS | Barra de categorias y productos precargados | Esperado: 11 botones (Todas+10) y 68 productos | Obtenido: 11 categorias, 68 productos
+CP-05 | PASS | Categoria Cafe muestra sus productos | Esperado: 19 productos | Obtenido: 19 productos
+CP-06 | PASS | Carrito suma 2xLatte + 1xTinto | Esperado: $ 23.000 | Obtenido: $ 23.000
+CP-07 | PASS | Efectivo $50.000 -> Cambio $27.000 | Esperado: $ 27.000 | Obtenido: $ 27.000
+CP-08 | PASS | Recibo de venta en efectivo | Esperado: Recibo visible con cambio y logo | Obtenido: Recibo # 1
+CP-09 | PASS | Bold Pendiente no completa la venta | Esperado: modal sigue abierto | Obtenido: modal abierto: True
+CP-10 | PASS | Bold Aprobada genera recibo | Esperado: Recibo # 2 con estado Aprobada | Obtenido: Recibo # 2
+CP-11 | PASS | Historial con las 2 ventas | Esperado: 2 filas y total $ 32.500 | Obtenido: 2 filas, total $ 32.500
+CP-12 | PASS | Administradora edita un precio | Esperado: Tinto = 4500 guardado | Obtenido: precio=4500
+CP-13 | PASS | Administradora agrega un producto | Esperado: producto nuevo en la tabla | Obtenido: existe: True
+CP-14 | PASS | Cierre de caja del turno | Esperado: 1 cierre registrado | Obtenido: cierres=1
+CP-15 | PASS | Cajero solo ve Vender y Salir | Esperado: historial/productos/cierre ocultos | Obtenido: ocultos=[True, True, True], vender=True
+
+Errores de consola/pagina: 0
+

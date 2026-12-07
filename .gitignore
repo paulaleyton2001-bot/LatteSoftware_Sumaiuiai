@@ -1,0 +1,13 @@
+# LatteSoftware - archivos que NO se suben a GitHub
+# (son generados al compilar o propios de tu computador)
+
+__pycache__/
+*.pyc
+
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+.DS_Store
+Thumbs.db
